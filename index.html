@@ -1,11 +1,17 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>JARA AI</title>
+<title>JARA AI - Free AI Assistant for Questions, Research and Stories</title>
+<meta name="description" content="JARA AI is a free AI chat assistant. Ask questions, research topics, write stories, learn new things and get ideas instantly.">
+<meta name="keywords" content="JARA AI, AI chat, free AI assistant, AI chatbot, story generator, research assistant">
+<link rel="canonical" href="https://jairasgamango100-svg.github.io/jara-ai/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JARA AI - Free AI Assistant">
+<meta property="og:description" content="Ask questions, research topics, write stories and get ideas with JARA AI.">
+<meta property="og:url" content="https://jairasgamango100-svg.github.io/jara-ai/">
 
 <style>
 *{
@@ -106,6 +112,7 @@ header{
   border-radius:16px;
   line-height:1.6;
   white-space:pre-wrap;
+  word-wrap:break-word;
 }
 
 .user{
@@ -119,6 +126,127 @@ header{
   border:1px solid #29334b;
 }
 
+/* ---------- Markdown styling (AI replies) ---------- */
+.message.md{
+  white-space:normal;
+}
+
+.md p{
+  margin:0 0 10px;
+}
+
+.md p:last-child,
+.md ul:last-child,
+.md ol:last-child,
+.md table:last-child{
+  margin-bottom:0;
+}
+
+.md h1,
+.md h2,
+.md h3,
+.md h4{
+  margin:14px 0 8px;
+  line-height:1.3;
+  color:#c9bbff;
+}
+
+.md h1{ font-size:22px; }
+.md h2{ font-size:19px; }
+.md h3{ font-size:17px; }
+.md h4{ font-size:15px; }
+
+.md h1:first-child,
+.md h2:first-child,
+.md h3:first-child,
+.md h4:first-child{
+  margin-top:0;
+}
+
+.md ul,
+.md ol{
+  margin:0 0 10px;
+  padding-left:22px;
+}
+
+.md li{
+  margin:4px 0;
+}
+
+.md strong{
+  color:#ffffff;
+}
+
+.md a{
+  color:#8fb4ff;
+}
+
+.md hr{
+  border:none;
+  border-top:1px solid #303951;
+  margin:12px 0;
+}
+
+.md blockquote{
+  border-left:3px solid #7b61ff;
+  padding:4px 12px;
+  margin:0 0 10px;
+  color:#c3cadb;
+}
+
+.md code{
+  background:#0c1020;
+  border:1px solid #29334b;
+  border-radius:6px;
+  padding:1px 6px;
+  font-family:Consolas,Menlo,monospace;
+  font-size:13px;
+}
+
+.md pre{
+  background:#0c1020;
+  border:1px solid #29334b;
+  border-radius:10px;
+  padding:12px;
+  margin:0 0 10px;
+  overflow-x:auto;
+}
+
+.md pre code{
+  background:none;
+  border:none;
+  padding:0;
+  font-size:13px;
+}
+
+.md table{
+  display:block;
+  max-width:100%;
+  overflow-x:auto;
+  border-collapse:collapse;
+  margin:0 0 10px;
+  font-size:14px;
+}
+
+.md th,
+.md td{
+  border:1px solid #303951;
+  padding:8px 10px;
+  text-align:left;
+  vertical-align:top;
+}
+
+.md th{
+  background:#1d2540;
+  color:#c9bbff;
+  white-space:nowrap;
+}
+
+.md tr:nth-child(even) td{
+  background:#121828;
+}
+
+/* ---------- Input area ---------- */
 .input-area{
   padding:15px;
   border-top:1px solid #252b40;
@@ -140,6 +268,7 @@ textarea{
   border:none;
   background:transparent;
   color:white;
+  font-family:inherit;
   font-size:16px;
   padding:12px;
   min-height:48px;
@@ -184,6 +313,23 @@ textarea::placeholder{
   border-radius:10px;
   padding:8px 12px;
   cursor:pointer;
+}
+
+.about{
+  padding:20px 18px 5px;
+  color:#8f99b0;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.about h2{
+  font-size:15px;
+  color:#aab1c5;
+  margin-bottom:6px;
+}
+
+.about p{
+  margin-bottom:6px;
 }
 
 .footer{
@@ -274,11 +420,7 @@ What would you like to know?
 
 <div class="input-box">
 
-<textarea
-id="prompt"
-placeholder="Ask JARA AI anything..."
-rows="1">
-</textarea>
+<textarea id="prompt" placeholder="Ask JARA AI anything..." rows="1"></textarea>
 
 <button id="send">Send</button>
 
@@ -304,6 +446,19 @@ rows="1">
 
 </div>
 
+<section class="about">
+<h2>About JARA AI</h2>
+<p>
+JARA AI is a free AI chat assistant. You can ask it questions, get
+research summaries, write stories, learn topics step by step, create
+ideas for videos and websites, and get help with writing and coding.
+</p>
+<p>
+Choose a mode such as General, Research, Education, Coding, Writing or
+Analysis, type your question, and JARA AI will reply in seconds.
+</p>
+</section>
+
 <div class="footer">
 JARA AI • Powered by JaraAi Backend
 </div>
@@ -312,9 +467,16 @@ JARA AI • Powered by JaraAi Backend
 
 </div>
 
+<!-- Markdown rendering libraries (tables, bold, lists, code) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+
 <script>
 
 let currentMode = "General";
+
+// Poori baatcheet yahan jama hoti hai, taaki AI ko pichli baatein yaad rahein
+let history = [];
 
 const API_URL =
 "https://jara-ai-backend.jairasgamango100.workers.dev";
@@ -342,13 +504,58 @@ document.querySelectorAll(".mode").forEach(button => {
 });
 
 
+// AI reply ko markdown se HTML banata hai (safe tareeke se).
+// Agar library load na ho paye to null deta hai, aur plain text dikhta hai.
+function renderMarkdown(text){
+
+  if(window.marked && window.DOMPurify){
+
+    try{
+
+      const html = marked.parse(text, { breaks: true });
+
+      return DOMPurify.sanitize(html);
+
+    }catch(e){
+
+      console.error("Markdown error:", e);
+
+    }
+
+  }
+
+  return null;
+
+}
+
+
 function addMessage(text,type){
 
   const div = document.createElement("div");
 
   div.className = "message " + type;
 
-  div.textContent = text;
+  if(type === "ai"){
+
+    const html = renderMarkdown(text);
+
+    if(html !== null){
+
+      div.classList.add("md");
+
+      div.innerHTML = html;
+
+    }else{
+
+      div.textContent = text;
+
+    }
+
+  }else{
+
+    div.textContent = text;
+
+  }
 
   chat.appendChild(div);
 
@@ -370,11 +577,13 @@ async function sendMessage(){
 
   const question = input.value.trim();
 
-  if(!question) return;
+  if(!question || send.disabled) return;
 
   addMessage(question,"user");
 
   input.value = "";
+
+  input.style.height = "auto";
 
   send.disabled = true;
 
@@ -401,11 +610,9 @@ async function sendMessage(){
 
       body:JSON.stringify({
 
-        message:
-        `Current mode: ${currentMode}
-
-User question:
-${question}`
+        message: question,
+        mode: currentMode,
+        history: history.slice(-12)
 
       })
 
@@ -417,11 +624,16 @@ ${question}`
     typing.remove();
 
 
-    if(data.success && data.reply){
+    if(data.reply){
 
       addMessage(
         data.reply,
         "ai"
+      );
+
+      history.push(
+        { role: "user", content: question },
+        { role: "assistant", content: data.reply }
       );
 
     }else{
@@ -447,10 +659,11 @@ ${question}`
 
     console.error("Connection Error:",error);
 
+  }finally{
+
+    send.disabled = false;
+
   }
-
-
-  send.disabled = false;
 
 }
 
@@ -484,4 +697,3 @@ input.addEventListener("input",function(){
 
 </body>
 </html>
-```
